@@ -1,0 +1,7 @@
+ROS xacro not installed; used the Assignment 2 subset expander.
+stow joint targets [rad]: [-1.4  2.4 -1. ] TCP [x,z,pitch]: [0.5235 0.8396 0.    ]
+approach joint targets [rad]: [-1.1596  2.113  -0.9535] TCP [x,z,pitch]: [0.65   0.8175 0.    ]
+grasp joint targets [rad]: [-0.9728  1.7656 -0.7929] TCP [x,z,pitch]: [0.78   0.8175 0.    ]
+lift joint targets [rad]: [-1.1599  1.6361 -0.4762] TCP [x,z,pitch]: [0.78   0.9675 0.    ]
+PASS: URDF tree, actuator names/limits, object support, nominal IK, camera frustum, gripper span.
+These checks do not establish contact dynamics or successful lifting.

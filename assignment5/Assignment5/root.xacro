@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot name="eva_drink_assistant" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Design parameters, change these to adapt the robot. Units: metres. -->
+  <xacro:arg name="base_radius" default="0.18"/>
+  <xacro:arg name="base_height" default="0.72"/>
+  <xacro:arg name="link1_length" default="0.48"/>
+  <xacro:arg name="link2_length" default="0.42"/>
+  <xacro:arg name="gripper_span" default="0.14"/>
+  <xacro:property name="base_radius" value="$(arg base_radius)"/>
+  <xacro:property name="base_height" value="$(arg base_height)"/>
+  <xacro:property name="link1_length" value="$(arg link1_length)"/>
+  <xacro:property name="link2_length" value="$(arg link2_length)"/>
+  <xacro:property name="gripper_span" value="$(arg gripper_span)"/>
+  <xacro:include filename="base.xacro"/>
+  <xacro:include filename="arm.xacro"/>
+  <xacro:include filename="gripper.xacro"/>
+  <xacro:robot_base base_radius="${base_radius}" base_height="${base_height}"/>
+  <xacro:robot_arm base_height="${base_height}" link1_length="${link1_length}" link2_length="${link2_length}"/>
+  <xacro:robot_gripper gripper_span="${gripper_span}"/>
+  <!-- Camera convention: local -Z looks forward and down; +Y is up. -->
+  <link name="camera_link">
+    <visual><geometry><box size="0.065 0.095 0.045"/></geometry><material name="camera_dark"><color rgba="0.12 0.12 0.15 1"/></material></visual>
+    <inertial><mass value="0.10"/><inertia ixx="0.00010" ixy="0" ixz="0" iyy="0.00006" iyz="0" izz="0.00010"/></inertial>
+  </link>
+  <joint name="camera_mount" type="fixed">
+    <parent link="base_link"/><child link="camera_link"/>
+    <origin xyz="0.02 -0.24 1.30" rpy="0.9599310886 0 -1.3089969390"/>
+  </joint>
+</robot>
